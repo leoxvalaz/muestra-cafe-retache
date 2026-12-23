@@ -156,6 +156,7 @@
       try { localStorage.setItem(CLAVE, llevo); } catch { /* Ver arriba. */ }
       pintarSellos(canje);
     });
+    if (n.sellos.tarjeta) { $('tarjeta-real').href = n.sellos.tarjeta; $('tarjeta-real').hidden = false; }
     pintarSellos();
     $('sellos').hidden = false;
   }

@@ -61,6 +61,8 @@ h1 span { display: block; }
 .cafe { position: absolute; left: 44.8%; top: 53.7%; width: 58.2%; aspect-ratio: 1; margin: -29.1% 0 0 -29.1%; border-radius: 50%; background: #3A1F14; transform: scale(0); transition: transform .2s ease-in; }
 .cafe::after { content: ''; position: absolute; inset: 11%; border: 2px solid transparent; border-top-color: #A8704B; border-radius: 50%; rotate: -45deg; }
 .llena .cafe { transform: none; transition: transform .5s var(--salida); }
+.boton-sellar { background: var(--filo); color: var(--blanco); }
+.sellos-accion .boton + .boton { margin-top: .5rem; }
 .sellos-accion p { margin-top: .625rem; font-size: .875rem; line-height: 1.35; }
 
 /* Menú */
