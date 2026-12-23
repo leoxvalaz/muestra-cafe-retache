@@ -1,0 +1,8 @@
+# El repositorio es público: solo se sube lo que la página necesita.
+node_modules/
+herramientas/
+modelos/
+tarjeta/
+dibujos.js
+README.md
+DESIGN.md
