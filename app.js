@@ -126,6 +126,40 @@
     window.open(enlaceWhatsApp(texto), '_blank', 'noopener');
   });
 
+  /* Tarjeta de sellos (demostración): se guarda solo en este navegador. */
+  if (n.sellos && n.esMuestra) {
+    const { meta, inicio, premio, regla } = n.sellos, CLAVE = 'muestra-sellos';
+    let llevo = inicio;
+    try {
+      const guardado = Number(localStorage.getItem(CLAVE) ?? inicio);
+      if (Number.isInteger(guardado) && guardado >= 0 && guardado <= meta) llevo = guardado;
+    } catch { /* Sin almacenamiento, la demostración empieza de nuevo en cada visita. */ }
+    document.querySelector('.sellos-motitas').innerHTML = motitas(100, 80, 120, 77, '#fff', 0.7);
+    const tazas = Array.from({ length: meta }, (_, i) => {
+      const cafe = crear('span', 'cafe');
+      return crear('span', i === meta - 1 ? 'taza taza-premio' : 'taza', icono('taza'), cafe);
+    });
+    $('tazas').append(...tazas);
+    const pintarSellos = (canjeado) => {
+      const faltan = meta - llevo, lleno = !faltan;
+      tazas.forEach((t, i) => t.classList.toggle('llena', i < llevo));
+      $('tazas').setAttribute('aria-label', `${llevo} de ${meta} sellos`);
+      $('sellos-titulo').textContent = lleno ? `${premio} gratis` : `Junta ${meta} sellos y te invitamos un ${premio.toLowerCase()}`;
+      $('sellos-estado').textContent = lleno ? 'Completaste tu tarjeta. Enséñala al pagar.'
+        : canjeado ? 'Canjeado. Empieza tu siguiente tarjeta.'
+        : llevo ? `Llevas ${llevo}. Te ${faltan === 1 ? 'falta 1' : `faltan ${faltan}`}.` : `${regla}.`;
+      $('sellar').textContent = lleno ? 'Canjear mi café' : 'Simular una compra';
+    };
+    $('sellar').addEventListener('click', () => {
+      const canje = llevo === meta;
+      llevo = canje ? 0 : llevo + 1;
+      try { localStorage.setItem(CLAVE, llevo); } catch { /* Ver arriba. */ }
+      pintarSellos(canje);
+    });
+    pintarSellos();
+    $('sellos').hidden = false;
+  }
+
   /* Menú */
   n.menu.forEach((categoria, i) => {
     const id = `cat-${i}`;

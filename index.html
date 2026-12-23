@@ -22,6 +22,7 @@
     <symbol id="i-mapa" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.3a7 7 0 1 0-14 0C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.5"/></symbol>
     <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></symbol>
     <symbol id="i-menos" viewBox="0 0 24 24"><path d="M5.5 12h13"/></symbol>
+    <symbol id="i-taza" viewBox="-60 -72 134 134"><g transform="rotate(-38)" fill="none"><path d="M44 -12H63a12 12 0 0 1 0 24H44" stroke="#0E1F4D" stroke-width="13"/><path d="M44 -12H63a12 12 0 0 1 0 24H44" stroke="var(--loza-taza, #fff)" stroke-width="7"/></g><circle r="52" fill="#0E1F4D"/><circle r="47" fill="var(--loza-taza, #fff)"/><circle r="39" fill="var(--fondo-taza, #B9C8E6)"/></symbol>
     <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></symbol>
   </svg>
 
@@ -43,6 +44,18 @@
   </header>
 
   <main>
+    <section class="sellos" id="sellos" aria-labelledby="sellos-titulo" hidden>
+      <svg class="sellos-motitas" aria-hidden="true" preserveAspectRatio="xMaxYMid slice" viewBox="0 0 100 80"></svg>
+      <div class="sellos-texto">
+        <h2 id="sellos-titulo"></h2>
+        <p id="sellos-estado" aria-live="polite"></p>
+      </div>
+      <div class="tazas" id="tazas" role="img"></div>
+      <div class="sellos-accion">
+        <button class="boton boton-principal" type="button" id="sellar"></button>
+        <p>Demostración. En la versión real, el negocio pone el sello al cobrar.</p>
+      </div>
+    </section>
     <nav class="categorias" id="categorias" aria-label="Categorías del menú"></nav>
     <div id="menu"></div>
     <footer>
@@ -83,6 +96,7 @@
   </dialog>
 
   <script src="negocio.js"></script>
+  <script src="dibujos.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

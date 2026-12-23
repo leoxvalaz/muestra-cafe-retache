@@ -46,6 +46,23 @@ h1 span { display: block; }
 .boton-principal { background: var(--piloncillo); color: var(--filo); }
 .boton:active, .accesos > :active { transform: scale(.97); }
 
+/* Tarjeta de sellos */
+.sellos { position: relative; overflow: hidden; margin: 1.25rem var(--margen) .5rem; padding: 1.25rem; border-radius: 1.25rem; background: var(--peltre); color: var(--blanco); }
+.sellos > :not(.sellos-motitas) { position: relative; }
+.sellos-motitas { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask-image: linear-gradient(to left, #000 8%, transparent 26%); mask-image: linear-gradient(to left, #000 8%, transparent 26%); }
+.sellos h2 { font-size: 1.375rem; line-height: 1.12; max-width: 17ch; }
+#sellos-estado { margin-top: .4rem; font-weight: 650; }
+.sellos :focus-visible { outline-color: var(--piloncillo); }
+.tazas { display: grid; grid-template-columns: repeat(5, 1fr); gap: .375rem .25rem; margin: .75rem -.25rem 1rem; }
+.taza { position: relative; display: block; aspect-ratio: 1; }
+.taza svg { display: block; width: 100%; height: 100%; }
+.taza-premio { --loza-taza: var(--piloncillo); --fondo-taza: #FFE2A3; }
+/* El café sube hasta llenar la taza. El centro coincide con el del dibujo. */
+.cafe { position: absolute; left: 44.8%; top: 53.7%; width: 58.2%; aspect-ratio: 1; margin: -29.1% 0 0 -29.1%; border-radius: 50%; background: #3A1F14; transform: scale(0); transition: transform .2s ease-in; }
+.cafe::after { content: ''; position: absolute; inset: 11%; border: 2px solid transparent; border-top-color: #A8704B; border-radius: 50%; rotate: -45deg; }
+.llena .cafe { transform: none; transition: transform .5s var(--salida); }
+.sellos-accion p { margin-top: .625rem; font-size: .875rem; line-height: 1.35; }
+
 /* Menú */
 .categorias { position: sticky; top: 0; z-index: 2; display: flex; gap: 1.25rem; overflow-x: auto; scrollbar-width: none; padding: 0 var(--margen); background: var(--blanco); border-bottom: 2px solid var(--loza-2); }
 .categorias a { padding: .95rem 0 .8rem; border-bottom: 4px solid transparent; margin-bottom: -2px; color: var(--gris); font-weight: 750; text-decoration: none; white-space: nowrap; }
@@ -133,6 +150,11 @@ dd { font-weight: 800; font-size: 1.125rem; user-select: all; }
   h1 { font-size: 6.7vw; top: 1.75rem; }
   main { width: 100%; max-width: 52rem; margin-inline: auto; padding: 0 clamp(0rem, 3vw, 3rem) 5rem; }
   .categoria { padding-top: 2.5rem; }
+  .sellos { display: grid; grid-template-columns: 1fr 1.15fr; gap: 1rem 2rem; align-items: center; margin-top: 2rem; padding: 1.5rem; }
+  .sellos h2 { font-size: 1.625rem; }
+  .tazas { grid-area: 1 / 2 / 3 / 3; margin: 0; }
+  .sellos-texto { align-self: end; }
+  .sellos-accion { align-self: start; }
   .con-foto { grid-template-columns: 13rem 1fr auto; }
   .con-foto img { grid-column: auto; width: 100%; margin: 0; aspect-ratio: 1; border-radius: .75rem; }
   .barra { inset: auto 2rem 1.5rem auto; width: 22rem; padding: 0; border-radius: .75rem; background: none; box-shadow: 0 10px 28px rgb(14 31 77 / .28); }

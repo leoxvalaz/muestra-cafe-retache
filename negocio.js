@@ -14,6 +14,8 @@ globalThis.NEGOCIO = {
   wifi: { red: 'Retache clientes', clave: 'pandulce' },
   // Días abiertos: 0 es domingo y 6 es sábado. La página calcula si está abierto en este momento.
   horario: { texto: 'Martes a domingo, de 8:00 a 20:00', dias: [0, 2, 3, 4, 5, 6], abre: '08:00', cierra: '20:00', zona: 'America/Mexico_City' },
+  // Tarjeta de sellos de demostración: solo se muestra con esMuestra. La real necesita que el negocio ponga cada sello.
+  sellos: { meta: 10, inicio: 3, premio: 'Café de olla', regla: 'Un sello por cada compra' },
   esMuestra: true,
   menu: [
     { nombre: 'Café', productos: [
